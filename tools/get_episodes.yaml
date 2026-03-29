@@ -1,0 +1,24 @@
+identity:
+  name: graphiti_get_episodes
+  author: samdv
+  label:
+    en_US: Graphiti Get Episodes
+    zh_Hans: Graphiti Get Episodes
+    pt_BR: Graphiti Get Episodes
+    ja_JP: Graphiti Get Episodes
+description:
+  human:
+    en_US: Retrieve episodes from graph memory with optional group filtering (requires
+      graphiti-core > 0.5.0).
+    zh_Hans: Retrieve episodes from graph memory with optional group filtering (requires
+      graphiti-core > 0.5.0).
+    pt_BR: Retrieve episodes from graph memory with optional group filtering (requires
+      graphiti-core > 0.5.0).
+    ja_JP: Retrieve episodes from graph memory with optional group filtering (requires
+      graphiti-core > 0.5.0).
+  llm: Retrieve episodes from graph memory with optional group filtering Feature requires
+    newer Graphiti version.
+parameters: []
+extra:
+  python:
+    source: tools/get_episodes.py

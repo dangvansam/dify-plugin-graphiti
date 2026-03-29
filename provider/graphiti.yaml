@@ -1,0 +1,139 @@
+identity:
+  author: samdv
+  name: graphiti
+  label:
+    en_US: Graphiti Knowledge Graph
+    zh_Hans: Graphiti Knowledge Graph
+    pt_BR: Graphiti Knowledge Graph
+    ja_JP: Graphiti Knowledge Graph
+  description:
+    en_US: Temporal Knowledge Graph engine powered by Graphiti. Supports Neo4j and FalkorDB with OpenAI and OpenAI-compatible LLMs (Ollama, vLLM) for entity extraction and semantic search.
+    zh_Hans: Temporal Knowledge Graph engine powered by Graphiti. Supports Neo4j and FalkorDB with OpenAI and OpenAI-compatible LLMs (Ollama, vLLM) for entity extraction and semantic search.
+    pt_BR: Temporal Knowledge Graph engine powered by Graphiti. Supports Neo4j and FalkorDB with OpenAI and OpenAI-compatible LLMs (Ollama, vLLM) for entity extraction and semantic search.
+    ja_JP: Temporal Knowledge Graph engine powered by Graphiti. Supports Neo4j and FalkorDB with OpenAI and OpenAI-compatible LLMs (Ollama, vLLM) for entity extraction and semantic search.
+  icon: icon.png
+  tags:
+    - search
+
+tools:
+  - tools/ingest.yaml
+  - tools/search.yaml
+  - tools/search_nodes.yaml
+  - tools/delete_entity_edge.yaml
+  - tools/delete_episode.yaml
+  - tools/get_entity_edge.yaml
+  - tools/get_episodes.yaml
+  - tools/clear_graph.yaml
+  - tools/get_status.yaml
+
+extra:
+  python:
+    source: provider/graphiti.py
+
+credentials_for_provider:
+  db_provider:
+    type: select
+    required: true
+    label:
+      en_US: Database Provider
+    help:
+      en_US: Select the graph database backend.
+    options:
+      - value: neo4j
+        label:
+          en_US: Neo4j
+      - value: falkordb
+        label:
+          en_US: FalkorDB (Redis-based)
+    default: neo4j
+
+  db_uri:
+    type: text-input
+    required: true
+    label:
+      en_US: Database URI
+    placeholder:
+      en_US: "bolt://localhost:7687 or redis://localhost:6379"
+    help:
+      en_US: >-
+        For Neo4j: bolt://localhost:7687 or neo4j+s://xxx.databases.neo4j.io
+        For FalkorDB: redis://localhost:6379
+
+  db_user:
+    type: text-input
+    required: false
+    label:
+      en_US: Database Username
+    placeholder:
+      en_US: neo4j
+    help:
+      en_US: Required for Neo4j. Optional for FalkorDB.
+
+  db_password:
+    type: secret-input
+    required: false
+    label:
+      en_US: Database Password
+    placeholder:
+      en_US: Enter your database password
+    help:
+      en_US: Database authentication password.
+
+  llm_type:
+    type: select
+    required: true
+    label:
+      en_US: LLM Provider
+    help:
+      en_US: >-
+        Select the LLM provider for entity extraction and reranking.
+        Ollama and vLLM use the OpenAI-compatible API format.
+    options:
+      - value: openai
+        label:
+          en_US: OpenAI
+      - value: ollama
+        label:
+          en_US: Ollama (Local)
+      - value: vllm
+        label:
+          en_US: vLLM / OpenAI-Compatible
+    default: openai
+
+  llm_api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: LLM API Key
+    placeholder:
+      en_US: sk-...
+    help:
+      en_US: >-
+        Required for OpenAI. For Ollama/vLLM, leave empty or use any
+        string if the endpoint requires authentication.
+
+  llm_model:
+    type: text-input
+    required: true
+    label:
+      en_US: LLM Model Name
+    placeholder:
+      en_US: gpt-4o-mini
+    help:
+      en_US: >-
+        The model to use for entity extraction and reranking.
+        Examples: gpt-4o-mini, gpt-4o, llama3.
+    default: gpt-4o-mini
+
+  llm_api_base:
+    type: text-input
+    required: false
+    label:
+      en_US: LLM API Base URL
+    placeholder:
+      en_US: "http://localhost:11434/v1"
+    help:
+      en_US: >-
+        Required for Ollama and vLLM. The base URL of the OpenAI-compatible API.
+        For Ollama: http://localhost:11434/v1.
+        Ignored for OpenAI.

@@ -1,0 +1,24 @@
+identity:
+  name: graphiti_get_entity_edge
+  author: samdv
+  label:
+    en_US: Graphiti Get Entity Edge
+    zh_Hans: Graphiti Get Entity Edge
+    pt_BR: Graphiti Get Entity Edge
+    ja_JP: Graphiti Get Entity Edge
+description:
+  human:
+    en_US: Retrieve a specific entity edge from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+    zh_Hans: Retrieve a specific entity edge from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+    pt_BR: Retrieve a specific entity edge from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+    ja_JP: Retrieve a specific entity edge from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+  llm: Retrieve a specific entity edge from graph memory by UUID Feature requires
+    newer Graphiti version.
+parameters: []
+extra:
+  python:
+    source: tools/get_entity_edge.py

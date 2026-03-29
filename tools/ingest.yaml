@@ -1,0 +1,82 @@
+identity:
+  name: graphiti_ingest
+  author: samdv
+  label:
+    en_US: Graphiti Ingest
+    zh_Hans: Graphiti Ingest
+    pt_BR: Graphiti Ingest
+    ja_JP: Graphiti Ingest
+
+description:
+  human:
+    en_US: Ingest text into the Graphiti temporal knowledge graph. Extracts entities and relations using the configured LLM, then stores them in the graph database.
+    zh_Hans: Ingest text into the Graphiti temporal knowledge graph. Extracts entities and relations using the configured LLM, then stores them in the graph database.
+    pt_BR: Ingest text into the Graphiti temporal knowledge graph. Extracts entities and relations using the configured LLM, then stores them in the graph database.
+    ja_JP: Ingest text into the Graphiti temporal knowledge graph. Extracts entities and relations using the configured LLM, then stores them in the graph database.
+  llm: >-
+    Ingest text content into a temporal knowledge graph. The text will be
+    processed to extract entities and relationships, which are stored as
+    graph nodes and edges. Use this tool to add new knowledge to the graph.
+
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text Content
+    human_description:
+      en_US: >-
+        The text to ingest into the knowledge graph. Entities and relationships
+        will be automatically extracted and stored.
+    llm_description: >-
+      The text content to process and ingest into the temporal knowledge graph.
+      Entities, relationships, and temporal facts will be extracted from this text.
+    form: llm
+
+  - name: episode_name
+    type: string
+    required: false
+    label:
+      en_US: Episode Name
+    human_description:
+      en_US: >-
+        A descriptive name for this ingestion episode. Defaults to "dify_ingest"
+        if not provided. Used for provenance tracking.
+    llm_description: >-
+      Optional name for this ingestion episode, used for tracking the source
+      of knowledge in the graph.
+    form: form
+    default: "dify_ingest"
+
+  - name: source_description
+    type: string
+    required: false
+    label:
+      en_US: Source Description
+    human_description:
+      en_US: >-
+        Description of the text source (e.g., "user message", "document chunk").
+        Used for provenance tracking in the knowledge graph.
+    llm_description: >-
+      Description of where this text came from. Helps track provenance of facts
+      in the knowledge graph.
+    form: form
+    default: "dify_pipeline"
+
+  - name: group_id
+    type: string
+    required: false
+    label:
+      en_US: Group ID
+    human_description:
+      en_US: >-
+        Optional group identifier to partition the graph. Use this to separate
+        knowledge for different users, sessions, or topics.
+    llm_description: >-
+      Optional group ID for partitioning the knowledge graph. Facts ingested
+      with the same group_id are logically grouped together.
+    form: form
+
+extra:
+  python:
+    source: tools/ingest.py

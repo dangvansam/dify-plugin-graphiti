@@ -1,0 +1,67 @@
+identity:
+  name: graphiti_search
+  author: samdv
+  label:
+    en_US: Graphiti Search
+    zh_Hans: Graphiti Search
+    pt_BR: Graphiti Search
+    ja_JP: Graphiti Search
+
+description:
+  human:
+    en_US: Search the Graphiti temporal knowledge graph using hybrid retrieval (semantic, keyword, and graph traversal). Returns facts and relationships as context for LLM reasoning.
+    zh_Hans: Search the Graphiti temporal knowledge graph using hybrid retrieval (semantic, keyword, and graph traversal). Returns facts and relationships as context for LLM reasoning.
+    pt_BR: Search the Graphiti temporal knowledge graph using hybrid retrieval (semantic, keyword, and graph traversal). Returns facts and relationships as context for LLM reasoning.
+    ja_JP: Search the Graphiti temporal knowledge graph using hybrid retrieval (semantic, keyword, and graph traversal). Returns facts and relationships as context for LLM reasoning.
+  llm: >-
+    Search the temporal knowledge graph for facts and relationships relevant
+    to a query. Returns structured context about entities, their relationships,
+    and temporal facts. Use this tool to retrieve knowledge for answering questions.
+
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Search Query
+    human_description:
+      en_US: >-
+        Natural language query to search the knowledge graph. The search uses
+        hybrid retrieval combining semantic similarity, keyword matching, and
+        graph traversal.
+    llm_description: >-
+      The search query in natural language. The knowledge graph will be searched
+      using semantic, keyword, and graph-based retrieval to find relevant facts
+      and relationships.
+    form: llm
+
+  - name: num_results
+    type: number
+    required: false
+    label:
+      en_US: Maximum Results
+    human_description:
+      en_US: >-
+        Maximum number of edges (facts) to return. Defaults to 10.
+    llm_description: >-
+      Maximum number of fact edges to return from the search.
+    form: form
+    default: 10
+
+  - name: group_id
+    type: string
+    required: false
+    label:
+      en_US: Group ID
+    human_description:
+      en_US: >-
+        Optional group identifier to filter search results. Only facts from
+        matching group(s) will be returned.
+    llm_description: >-
+      Optional group ID to filter search results to a specific partition
+      of the knowledge graph.
+    form: form
+
+extra:
+  python:
+    source: tools/search.py

@@ -1,0 +1,24 @@
+identity:
+  name: graphiti_delete_episode
+  author: samdv
+  label:
+    en_US: Graphiti Delete Episode
+    zh_Hans: Graphiti Delete Episode
+    pt_BR: Graphiti Delete Episode
+    ja_JP: Graphiti Delete Episode
+description:
+  human:
+    en_US: Remove a specific episode from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+    zh_Hans: Remove a specific episode from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+    pt_BR: Remove a specific episode from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+    ja_JP: Remove a specific episode from graph memory by UUID (requires graphiti-core
+      > 0.5.0).
+  llm: Remove a specific episode from graph memory by UUID Feature requires newer
+    Graphiti version.
+parameters: []
+extra:
+  python:
+    source: tools/delete_episode.py

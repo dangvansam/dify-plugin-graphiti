@@ -1,0 +1,28 @@
+identity:
+  name: graphiti_delete_entity_edge
+  author: samdv
+  label:
+    en_US: Delete Entity Edge
+    zh_Hans: Delete Entity Edge
+    pt_BR: Delete Entity Edge
+    ja_JP: Delete Entity Edge
+description:
+  human:
+    en_US: Remove a specific entity edge from graph memory by UUID (requires graphiti-core > 0.5.0).
+    zh_Hans: Remove a specific entity edge from graph memory by UUID (requires graphiti-core > 0.5.0).
+    pt_BR: Remove a specific entity edge from graph memory by UUID (requires graphiti-core > 0.5.0).
+    ja_JP: Remove a specific entity edge from graph memory by UUID (requires graphiti-core > 0.5.0).
+  llm: Delete an entity edge (relationship) from the knowledge graph.
+parameters:
+  - name: uuid
+    type: string
+    required: true
+    label:
+      en_US: Edge UUID
+    human_description:
+      en_US: The UUID of the entity edge to delete.
+    llm_description: Entity edge UUID to remove.
+    form: form
+extra:
+  python:
+    source: tools/delete_entity_edge.py

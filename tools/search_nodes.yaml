@@ -1,0 +1,31 @@
+identity:
+  name: graphiti_search_nodes
+  author: samdv
+  label:
+    en_US: Graphiti Search Nodes
+    zh_Hans: Graphiti Search Nodes
+    pt_BR: Graphiti Search Nodes
+    ja_JP: Graphiti Search Nodes
+
+description:
+  human:
+    en_US: Search for entity nodes in the knowledge graph (requires graphiti-core > 0.5.0).
+    zh_Hans: Search for entity nodes in the knowledge graph (requires graphiti-core > 0.5.0).
+    pt_BR: Search for entity nodes in the knowledge graph (requires graphiti-core > 0.5.0).
+    ja_JP: Search for entity nodes in the knowledge graph (requires graphiti-core > 0.5.0).
+  llm: Locate specific entity nodes in the knowledge graph. Feature requires newer Graphiti version.
+
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Search Query
+    human_description:
+      en_US: Natural language query to find entity nodes.
+    llm_description: The search query for finding entity nodes.
+    form: llm
+
+extra:
+  python:
+    source: tools/search_nodes.py

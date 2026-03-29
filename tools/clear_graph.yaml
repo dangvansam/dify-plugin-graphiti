@@ -1,0 +1,24 @@
+identity:
+  name: graphiti_clear_graph
+  author: samdv
+  label:
+    en_US: Graphiti Clear Graph
+    zh_Hans: Graphiti Clear Graph
+    pt_BR: Graphiti Clear Graph
+    ja_JP: Graphiti Clear Graph
+description:
+  human:
+    en_US: Remove all data from specified graph group IDs (requires graphiti-core
+      > 0.5.0).
+    zh_Hans: Remove all data from specified graph group IDs (requires graphiti-core
+      > 0.5.0).
+    pt_BR: Remove all data from specified graph group IDs (requires graphiti-core
+      > 0.5.0).
+    ja_JP: Remove all data from specified graph group IDs (requires graphiti-core
+      > 0.5.0).
+  llm: Remove all data from specified graph group IDs Feature requires newer Graphiti
+    version.
+parameters: []
+extra:
+  python:
+    source: tools/clear_graph.py
